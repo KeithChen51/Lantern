@@ -48,6 +48,8 @@ describe("my employee page", () => {
     const prompt = html.match(/<textarea\b[^>]*>([\s\S]*?)<\/textarea>/)?.[1];
 
     expect(html).toContain("复制安装提示词");
+    expect(html).toContain("展开安装提示词");
+    expect(html).toContain("收起安装提示词");
     expect(prompt).toContain("https://lighthouse.example/install/lighthouse-ai.zip");
     expect(prompt).toContain("knowledge_search");
     expect(prompt).toContain("比亚迪集团员工");
@@ -60,7 +62,7 @@ describe("my employee page", () => {
     accessConfig.mockReturnValue({ origin: "http://192.168.0.10" });
     const html = renderToStaticMarkup(await MyPage());
 
-    expect(html).toContain("使用其他 AI 接入灯塔");
+    expect(html).toContain("在其他 AI 中使用路引");
     expect(html).not.toContain("复制安装提示词");
     expect(html).not.toContain("/install/lighthouse-ai.zip");
   });
